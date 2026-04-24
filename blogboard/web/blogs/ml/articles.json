@@ -1,5 +1,33 @@
 [
   {
+    "id": "blogs/ml/explainable-ai-tutorial.md",
+    "category": "ml",
+    "topic": "Explainable AI",
+    "subtopics": "Model Interpretability, Feature Attribution, Model Explainability Techniques, Bias Detection",
+    "title": "Explainable AI",
+    "description": "Learn about Explainable AI, Model Interpretability, Feature Attribution & Bias Detection",
+    "date": "2026-04-24",
+    "tags": [
+      "ml"
+    ],
+    "readTime": "3 min",
+    "file": "blogs/ml/explainable-ai-tutorial.md"
+  },
+  {
+    "id": "blogs/ml/neural-networks-explained.md",
+    "category": "ml",
+    "topic": "Neural Networks Explained",
+    "subtopics": "backpropagation, activation functions",
+    "title": "Neural Networks",
+    "description": "Learn the fundamentals of neural networks, including backpropagation and activation functions.",
+    "date": "2026-04-24",
+    "tags": [
+      "ml"
+    ],
+    "readTime": "3 min",
+    "file": "blogs/ml/neural-networks-explained.md"
+  },
+  {
     "id": "blogs/ml/machine-learning-explained.md",
     "category": "ml",
     "title": "Machine Learning Explained",

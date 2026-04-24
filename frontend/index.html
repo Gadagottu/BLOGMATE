@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogBoard - AI-Powered Blog Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="logo-icon">🤖</span>
+                <span class="logo-text">Blog<span class="accent">Board</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#blogs" class="nav-link">Blogs</a>
+                <a href="#generate" class="nav-link">Generate</a>
+                <a href="#stats" class="nav-link">Stats</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="sun">☀️</span>
+                <span class="moon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <span class="pulse"></span>
+                    <span>Powered by AI</span>
+                </div>
+                <h1 class="hero-title">
+                    Explore the Future of
+                    <span class="gradient-text">AI & Machine Learning</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Discover in-depth articles on ML, Deep Learning, NLP, Computer Vision, and the latest AI breakthroughs.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToSection('blogs')">
+                        Browse Articles
+                        <span class="arrow">→</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('generate')">
+                        Generate Blog
+                    </button>
+                </div>
+                <div class="hero-stats" id="heroStats">
+                    <div class="stat">
+                        <div class="stat-value" id="totalBlogs">0</div>
+                        <div class="stat-label">Articles</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">Categories</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label">Knowledge</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Categories</span>
+                <h2 class="section-title">Explore by Domain</h2>
+            </div>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- Categories will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Blogs Section -->
+    <section id="blogs" class="blogs-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">Latest</span>
+                    <h2 class="section-title">Recent Articles</h2>
+                </div>
+                <div class="filter-controls">
+                    <select id="domainFilter" class="filter-select">
+                        <option value="">All Domains</option>
+                        <option value="ml">Machine Learning</option>
+                        <option value="dl">Deep Learning</option>
+                        <option value="nlp">NLP</option>
+                        <option value="cv">Computer Vision</option>
+                        <option value="genai">Generative AI</option>
+                        <option value="statistics">Statistics</option>
+                        <option value="ainews">AI News</option>
+                    </select>
+                    <select id="sortOrder" class="filter-select">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+            </div>
+            <div class="blogs-grid" id="blogsGrid">
+                <!-- Loading state -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading articles...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generate Section -->
+    <section id="generate" class="generate-section">
+        <div class="container">
+            <div class="generate-card">
+                <div class="section-header">
+                    <span class="section-tag">Create</span>
+                    <h2 class="section-title">Generate New Article</h2>
+                    <p class="section-subtitle">Use AI to create high-quality blog posts on any ML/AI topic</p>
+                </div>
+                
+                <form id="generateForm" class="generate-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="domain">Domain</label>
+                            <select id="domain" name="domain" required>
+                                <option value="ml">Machine Learning</option>
+                                <option value="dl">Deep Learning</option>
+                                <option value="nlp">Natural Language Processing</option>
+                                <option value="cv">Computer Vision</option>
+                                <option value="genai">Generative AI</option>
+                                <option value="statistics">Statistics for AI</option>
+                                <option value="ainews">AI News</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dryRun">Mode</label>
+                            <select id="dryRun" name="dryRun">
+                                <option value="false">Real Generation</option>
+                                <option value="true">Dry Run (Test)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="topic">Topic</label>
+                        <input 
+                            type="text" 
+                            id="topic" 
+                            name="topic" 
+                            placeholder="e.g., Neural Networks Explained"
+                            required
+                            minlength="3"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subtopics">Subtopics (Optional)</label>
+                        <input 
+                            type="text" 
+                            id="subtopics" 
+                            name="subtopics" 
+                            placeholder="e.g., backpropagation, activation functions, gradient descent"
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large" id="generateBtn">
+                        <span class="btn-text">Generate Article</span>
+                        <span class="btn-loading">
+                            <span class="spinner-small"></span>
+                            Generating...
+                        </span>
+                    </button>
+                </form>
+                
+                <div id="generateResult" class="generate-result" style="display: none;">
+                    <!-- Result will be shown here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Analytics</span>
+                <h2 class="section-title">Platform Statistics</h2>
+            </div>
+            <div class="stats-grid" id="statsGrid">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading statistics...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Modal -->
+    <div id="blogModal" class="modal">
+        <div class="modal-overlay" onclick="closeBlogModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBlogModal()">×</button>
+            <div id="blogContent" class="blog-content">
+                <!-- Blog content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🤖</span>
+                    <span class="logo-text">Blog<span class="accent">Board</span></span>
+                </div>
+                <p class="footer-text">AI-powered blog generation platform</p>
+                <div class="footer-links">
+                    <a href="http://localhost:8000/docs" target="_blank">API Docs</a>
+                    <a href="#home">Home</a>
+                    <a href="#blogs">Blogs</a>
+                    <a href="#generate">Generate</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -4,7 +4,9 @@ from datetime import datetime
 from blogboard.graph.state import BlogState
 from blogboard.services.llm import LLMAgentService
 from blogboard.services.storage import R2StorageService
+from blogboard.services.local_storage import LocalStorageService
 from blogboard.services.prompt_manager import prompt_manager
+from blogboard.config.settings import app_settings
 from .prompts import VALIDATOR_PROMPT
 
 def validator_node(state: BlogState) -> BlogState:
@@ -73,10 +75,14 @@ def validator_node(state: BlogState) -> BlogState:
         
     print(f"  [AGENT] Draft APPROVED! Generating Metadata and Saving to R2...")
     
-    # Save to R2
+    # Use local storage if R2 credentials are placeholders
+    use_local = app_settings.r2.ACCOUNT_ID == "placeholder"
+    storage = LocalStorageService() if use_local else R2StorageService()
+    storage_type = "locally" if use_local else "to R2"
+    
+    # Save to storage
     slug_value = re.sub(r"[^\w\s-]", "", slug_value).strip("-")
     md_relative = f"blogs/{domain}/{slug_value}.md"
-    storage = R2StorageService()
     
     storage.put_object(md_relative, content, content_type="text/markdown")
     articles = storage.get_articles_json(domain)
@@ -104,5 +110,5 @@ def validator_node(state: BlogState) -> BlogState:
         "title": title,
         "description": description,
         "slug": slug_value,
-        "md_path": f"r2://{md_relative}"
+        "md_path": f"{'local' if use_local else 'r2'}://{md_relative}"
     }

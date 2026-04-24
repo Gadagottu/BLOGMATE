@@ -1,5 +1,33 @@
 [
   {
+    "id": "blogs/dl/explainable-deep-learning.md",
+    "category": "dl",
+    "topic": "Explainable Deep Learning",
+    "subtopics": "Model Interpretability, Attention Mechanisms, Salience Maps, Adversarial Attacks",
+    "title": "Explainable DL",
+    "description": "Learn about explainable deep learning and its key concepts",
+    "date": "2026-04-24",
+    "tags": [
+      "dl"
+    ],
+    "readTime": "4 min",
+    "file": "blogs/dl/explainable-deep-learning.md"
+  },
+  {
+    "id": "blogs/dl/langraph-ai-revolution.md",
+    "category": "dl",
+    "topic": "langraph",
+    "subtopics": "",
+    "title": "Langraph: AI Revolution",
+    "description": "Discover Langraph, a deep learning framework for NLP tasks, and learn how to unlock its potential",
+    "date": "2026-04-24",
+    "tags": [
+      "dl"
+    ],
+    "readTime": "3 min",
+    "file": "blogs/dl/langraph-ai-revolution.md"
+  },
+  {
     "id": "blogs/dl/deep-learning-intro.md",
     "category": "dl",
     "title": "Deep Learning Intro",

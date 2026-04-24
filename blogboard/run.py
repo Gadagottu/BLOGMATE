@@ -67,17 +67,36 @@ Examples
         "--ainews", action="store_true",
         help="Run the AI News gathering and generation graph",
     )
+    parser.add_argument(
+        "--domain", type=str, default=None,
+        help="Specify the domain (ml, dl, nlp, cv, genai, statistics, ainews)",
+    )
+    parser.add_argument(
+        "--topic", type=str, default=None,
+        help="Specify the article topic",
+    )
+    parser.add_argument(
+        "--subtopics", type=str, default=None,
+        help="Specify subtopics to cover",
+    )
     args = parser.parse_args()
 
     date_str = args.date or today_ist()
     dry_run  = args.dry_run
     run_ainews = args.ainews
+    domain = args.domain
+    topic = args.topic
+    subtopics = args.subtopics
 
     # ── Banner ────────────────────────────────────────────────────────────────
     print(f"\n{'='*55}")
     print(f"  BlogBoard — LangGraph Article Generator")
     print(f"  Date    : {date_str}")
     print(f"  Dry run : {dry_run}")
+    if domain:
+        print(f"  Domain  : {domain}")
+    if topic:
+        print(f"  Topic   : {topic}")
     print(f"{'='*55}")
 
     # ── Build initial state and invoke the graph ──────────────────────────────
@@ -86,8 +105,16 @@ Examples
         "dry_run": dry_run,
     }
     
-    if run_ainews:
+    if run_ainews or domain == "ainews":
         initial_state["domain"] = "ainews"
+    elif domain:
+        initial_state["domain"] = domain
+        
+    if topic:
+        initial_state["topic"] = topic
+        
+    if subtopics:
+        initial_state["subtopics"] = subtopics
 
     config = {"configurable": {"thread_id": "blogboard-1"}}
     # The single compiled graph is smart enough to route to NewsAgent if domain=='ainews'
